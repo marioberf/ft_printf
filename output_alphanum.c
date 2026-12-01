@@ -1,12 +1,27 @@
 #include "ft_printf.h"
 
-static int	ft_strlen(char *str)
+size_t	ft_strlen(char *str)
 {
 	size_t	i;
 
 	i = 0;
 	while (str[i])
 		i++;
+	return (i);
+}
+
+size_t	ft_intlen(long n)
+{
+	size_t	i;
+
+	i = 1;
+	if (n < 0)
+		n *= -1;
+	while ((n / 10) >= 1)
+	{
+		n /= 10;
+		i++;
+	}
 	return (i);
 }
 
@@ -47,8 +62,6 @@ void	putnbr(long n)
 int	main(void)
 {
 	putnbr(-2147483648);
-	int x;
-	x = printf("%i\n", 42);
-	printf("%i", x);
+	printf("\n%li\n", ft_intlen(-2147483648));
 	return (0);
 } */
