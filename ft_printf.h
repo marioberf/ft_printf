@@ -5,4 +5,6 @@
 #include <unistd.h>
 #include <stdlib.h>
 
+size_t	ft_intlen(long n);
+
 #endif
