@@ -1,33 +1,30 @@
 #include "ft_printf.h"
 #include <stdio.h>
 
-char	*types(char c)
+int	is_conv_specification(char current_c, char next_c)
 {
-	if (c == 'c')
-		
-}
-
-char	*formatstr_parse(char *format)
-{
-	size_t	i;
-
-	i = 0;
-	while (format[i])
+	if (current_c == '%')
 	{
-		if (i == '%')
-			types(format[i + 1]);
-		i++;
+		if (next_c == 'c'	)
+			return (1);
 	}
 }
+
 
 int	ft_printf(const char *format, ...)
 {
 	va_list ap;
+	size_t	i;
 
 	va_start(ap, format);
-	formatstr_parse(format);
-	if (va_arg(ap, ))
+	while (format[i])
+	{
+		if (is_conv_specification)
+		i++;
+	}
 }
+
+#include <stdio.h>
 
 int	main(void)
 {
