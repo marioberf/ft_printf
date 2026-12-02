@@ -19,7 +19,6 @@ void	itohex(size_t n, int upper_c)
 	size_t	div;
 	size_t	mod;
 	char	sol;
-	//size_t	left_till_hex;
 
 	div = n / 16;
 	mod = n % 16;
@@ -29,11 +28,24 @@ void	itohex(size_t n, int upper_c)
 	write(1, &sol, 1);
 }
 
-#include <stdio.h>
+void	put_ptr(void *p)
+{
+	if (!p)
+	{
+		write(1, "(nil)", 6);
+		return ;
+	}
+	write(1, "0x", 3);
+	itohex((size_t)p, 0);
+}
+
+/* #include <stdio.h>
 
 int	main(void)
 {
-	printf("%X\n", -43);
-	itohex(-43, 1);
+	char	*test = NULL;
+	printf("%%\n");
+	// itohex(-43, 1);
+	put_ptr(test);
 	return (0);
-}
+} */
