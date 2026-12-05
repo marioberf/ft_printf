@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   output_alphanum.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mariober <mariober@student.42madrid.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 14:33:42 by mariober          #+#    #+#             */
+/*   Updated: 2026/12/05 14:33:43 by mariober         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 size_t	ft_strlen(char *str)
@@ -37,7 +49,7 @@ void	putstr(char *str)
 
 void	putnbr(long n, int no_sign)
 {
-	char 	sol;
+	char	sol;
 	size_t	mod;
 
 	sol = 1;

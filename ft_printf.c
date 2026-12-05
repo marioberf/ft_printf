@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mariober <mariober@student.42madrid.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 14:33:34 by mariober          #+#    #+#             */
+/*   Updated: 2026/12/05 14:33:36 by mariober         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 #include <stdio.h>
 
@@ -44,8 +56,8 @@ static int	conversion(char c, va_list ap)
 
 int	ft_printf(const char *format, ...)
 {
-	va_list ap;
-	va_list ap_copy;
+	va_list	ap;
+	va_list	ap_copy;
 	size_t	i;
 	int		size;
 
@@ -57,7 +69,6 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%' && format[i + 1])
 		{
-			//conversion(format[i + 1], ap);
 			size += n_output(conversion(format[i + 1], ap), ap_copy);
 			i++;
 		}
