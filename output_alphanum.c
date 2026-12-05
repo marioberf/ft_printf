@@ -35,7 +35,7 @@ void	putstr(char *str)
 	write(1, str, ft_strlen(str));
 }
 
-void	putnbr(long n)
+void	putnbr(long n, int no_sign)
 {
 	char 	sol;
 	size_t	mod;
@@ -44,12 +44,13 @@ void	putnbr(long n)
 	if (n < 0)
 	{
 		n *= -1;
-		write(1, "-", 1);
+		if (!no_sign)
+			write(1, "-", 1);
 	}
 	mod = n % 10;
 	if (n >= 10)
 	{
-		putnbr(n / 10);
+		putnbr(n / 10, 0);
 		sol = (char)mod + 48;
 	}
 	else

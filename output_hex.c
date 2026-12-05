@@ -28,15 +28,31 @@ void	itohex(size_t n, int upper_c)
 	write(1, &sol, 1);
 }
 
-void	put_ptr(void *p)
+uintptr_t	ptrlen(uintptr_t p)
+{
+	size_t	i;
+
+	i = 1;
+	if (!p)
+		return (3);
+	while ((p / 16) >= 1)
+	{
+		p /= 16;
+		i++;
+	}
+	return (i);
+}
+
+int	put_ptr(void *p)
 {
 	if (!p)
 	{
 		write(1, "(nil)", 6);
-		return ;
+		return (2);
 	}
-	write(1, "0x", 3);
+	write(1, "0x", 2);
 	itohex((size_t)p, 0);
+	return (2);
 }
 
 /* #include <stdio.h>
