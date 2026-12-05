@@ -26,54 +26,45 @@ static char	translate_hex(int n, int upper_c)
 	return (0);
 }
 
-void	itohex(size_t n, int upper_c)
+int	itohex(size_t n, int upper_c)
 {
 	size_t	div;
 	size_t	mod;
 	char	sol;
+	int		size;
 
+	size = 0;
 	div = n / 16;
 	mod = n % 16;
 	if (div > 0)
-		itohex(div, upper_c);
-	sol = translate_hex(mod, upper_c);
-	write(1, &sol, 1);
-}
-
-uintptr_t	ptrlen(uintptr_t p)
-{
-	size_t	i;
-
-	i = 1;
-	if (!p)
-		return (3);
-	while ((p / 16) >= 1)
 	{
-		p /= 16;
-		i++;
+		size += itohex(div, upper_c);
 	}
-	return (i);
+	sol = translate_hex(mod, upper_c);
+	size += write(1, &sol, 1);
+	return (size);
 }
 
 int	put_ptr(void *p)
 {
+	int	size;
+
+	size = 0;
 	if (!p)
 	{
-		write(1, "(nil)", 6);
-		return (2);
+		size += write(1, "(nil)", 6);
+		return (size);
 	}
-	write(1, "0x", 2);
-	itohex((size_t)p, 0);
-	return (2);
+	size += write(1, "0x", 2);
+	size += itohex((size_t)p, 0);
+	return (size);
 }
 
 /* #include <stdio.h>
 
 int	main(void)
 {
-	char	*test = NULL;
-	printf("%%\n");
+	printf("%i\n", itohex(123, 0));
 	// itohex(-43, 1);
-	put_ptr(test);
 	return (0);
 } */

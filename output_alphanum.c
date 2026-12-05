@@ -12,7 +12,7 @@
 
 #include "ft_printf.h"
 
-size_t	ft_strlen(char *str)
+static size_t	ft_strlen(char *str)
 {
 	size_t	i;
 
@@ -22,59 +22,48 @@ size_t	ft_strlen(char *str)
 	return (i);
 }
 
-size_t	ft_intlen(long n)
+int	ft_putchar(char c)
 {
-	size_t	i;
-
-	i = 1;
-	if (n < 0)
-		n *= -1;
-	while ((n / 10) >= 1)
-	{
-		n /= 10;
-		i++;
-	}
-	return (i);
+	return (write(1, &c, 1));
 }
 
-void	ft_putchar(char c)
+int	putstr(char *str)
 {
-	write(1, &c, 1);
+	return (write(1, str, ft_strlen(str)));
 }
 
-void	putstr(char *str)
-{
-	write(1, str, ft_strlen(str));
-}
-
-void	putnbr(long n, int no_sign)
+int	putnbr(int n, int no_sign)
 {
 	char	sol;
 	size_t	mod;
+	long	n_l;
+	int		size;
 
+	n_l = n;
 	sol = 1;
-	if (n < 0)
+	size = 0;
+	if (n_l < 0)
 	{
-		n *= -1;
+		n_l *= -1;
 		if (!no_sign)
-			write(1, "-", 1);
+			size += write(1, "-", 1);
 	}
-	mod = n % 10;
-	if (n >= 10)
+	mod = n_l % 10;
+	if (n_l >= 10)
 	{
-		putnbr(n / 10, 0);
+		size += putnbr(n_l / 10, 0);
 		sol = (char)mod + 48;
 	}
 	else
-		sol = (char)n + 48;
-	write(1, &sol, 1);
+		sol = (char)n_l + 48;
+	size += write(1, &sol, 1);
+	return (size);
 }
 
 /* #include <stdio.h>
 
 int	main(void)
 {
-	putnbr(-2147483648);
-	printf("\n%li\n", ft_intlen(-2147483648));
+	printf("%i\n", putnbr(123, 0));
 	return (0);
 } */

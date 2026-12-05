@@ -2,7 +2,9 @@ NAME = libftprintf.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS = 
+SRCS =	ft_printf.c \
+		output_alphanum.c \
+		output_hex.c
 
 
 OBJS = $(SRCS:.c=.o)

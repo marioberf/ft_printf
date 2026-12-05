@@ -13,70 +13,65 @@
 #include "ft_printf.h"
 #include <stdio.h>
 
-static int	n_output(int num, va_list ap)
+static int	is_valid_format(int c)
 {
-	int	size;
+	size_t	i;
+	char	*formats;
 
-	if (num == 0)
-		size = ft_strlen(va_arg(ap, char *));
-	else if (num == 1)
-		size = ft_intlen(va_arg(ap, long));
-	else if (num == 2)
-		size = ptrlen((uintptr_t)va_arg(ap, void *)) + 2;
-	return (size);
+	formats = "cspdiuxX%";
+	i = 0;
+	while (formats[i])
+	{
+		if (formats[i] == c)
+			return (1);
+		i++;
+	}
+	return (0);
 }
 
-static int	conversion(char c, va_list ap)
+static void	conversion(char c, va_list ap, int *size)
 {
-	int	num;
-
-	num = 0;
 	if (c == 'c')
-		ft_putchar((char)va_arg(ap, int));
+		*size += ft_putchar((char)va_arg(ap, int));
 	else if (c == 's')
-		putstr(va_arg(ap, char *));
+		*size += putstr(va_arg(ap, char *));
 	else if (c == 'p')
-		num = put_ptr(va_arg(ap, void *));
+		*size += put_ptr(va_arg(ap, void *));
 	else if (c == 'd' || c == 'i' || c == 'u')
 	{
-		num = 1;
 		if (c == 'd' || c == 'i')
-			putnbr(va_arg(ap, long), 0);
+			*size += putnbr(va_arg(ap, int), 0);
 		else if (c == 'u')
-			putnbr(va_arg(ap, long), 1);
+			*size += putnbr(va_arg(ap, int), 1);
 	}
 	else if (c == 'x')
-		itohex(va_arg(ap, size_t), 0);
+		*size += itohex(va_arg(ap, size_t), 0);
 	else if (c == 'X')
-		itohex(va_arg(ap, size_t), 1);
+		*size += itohex(va_arg(ap, size_t), 1);
 	else if (c == '%')
-		write(1, "%", 2);
-	return (num);
+		*size = write(1, "%", 1);
 }
 
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
-	va_list	ap_copy;
 	size_t	i;
 	int		size;
 
 	va_start(ap, format);
-	va_copy(ap_copy, ap);
 	i = 0;
 	size = 0;
 	while (format[i])
 	{
-		if (format[i] == '%' && format[i + 1])
+		if (format[i] == '%' && is_valid_format(format[i]) && format[i + 1])
 		{
-			size += n_output(conversion(format[i + 1], ap), ap_copy);
+			conversion(format[i + 1], ap, &size);
 			i++;
 		}
 		else
-			write(1, &format[i], 1);
+			size += write(1, &format[i], 1);
 		i++;
 	}
-	va_end(ap_copy);
 	va_end(ap);
 	return (size);
 }
@@ -85,6 +80,6 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	ft_printf("%p", NULL);
+	printf("%d\n", ft_printf("%c\n", '0'));
 	return (0);
 } */
