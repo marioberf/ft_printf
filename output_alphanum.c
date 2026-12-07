@@ -59,11 +59,3 @@ int	putnbr(long n, int no_sign)
 	size += write(1, &sol, 1);
 	return (size);
 }
-
-/* #include <stdio.h>
-
-int	main(void)
-{
-	printf("%i\n", putnbr(123, 0));
-	return (0);
-} */

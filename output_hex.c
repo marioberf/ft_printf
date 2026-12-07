@@ -59,12 +59,3 @@ int	put_ptr(void *p)
 	size += itohex((size_t)p, 0);
 	return (size);
 }
-
-/* #include <stdio.h>
-
-int	main(void)
-{
-	printf("%i\n", itohex(123, 0));
-	// itohex(-43, 1);
-	return (0);
-} */

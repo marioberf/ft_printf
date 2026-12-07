@@ -59,12 +59,3 @@ int	ft_printf(const char *format, ...)
 	va_end(ap);
 	return (size);
 }
-
-/* #include <stdio.h>
-
-int	main(void)
-{
-	printf("%d\n", ft_printf(" NULL %s NULL ", NULL));
-	printf("%d\n", printf(" NULL %s NULL ", NULL));
-	return (0);
-} */
