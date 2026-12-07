@@ -13,22 +13,6 @@
 #include "ft_printf.h"
 #include <stdio.h>
 
-static int	is_valid_format(int c)
-{
-	size_t	i;
-	char	*formats;
-
-	formats = "cspdiuxX%";
-	i = 0;
-	while (formats[i])
-	{
-		if (formats[i] == c)
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
 static void	conversion(char c, va_list ap, int *size)
 {
 	if (c == 'c')
@@ -42,14 +26,14 @@ static void	conversion(char c, va_list ap, int *size)
 		if (c == 'd' || c == 'i')
 			*size += putnbr(va_arg(ap, int), 0);
 		else if (c == 'u')
-			*size += putnbr(va_arg(ap, int), 1);
+			*size += putnbr(va_arg(ap, unsigned int), 1);
 	}
 	else if (c == 'x')
-		*size += itohex(va_arg(ap, size_t), 0);
+		*size += itohex(va_arg(ap, unsigned int), 0);
 	else if (c == 'X')
-		*size += itohex(va_arg(ap, size_t), 1);
+		*size += itohex(va_arg(ap, unsigned int), 1);
 	else if (c == '%')
-		*size = write(1, "%", 1);
+		*size += write(1, "%", 1);
 }
 
 int	ft_printf(const char *format, ...)
@@ -63,7 +47,7 @@ int	ft_printf(const char *format, ...)
 	size = 0;
 	while (format[i])
 	{
-		if (format[i] == '%' && is_valid_format(format[i]) && format[i + 1])
+		if (format[i] == '%' && format[i + 1])
 		{
 			conversion(format[i + 1], ap, &size);
 			i++;
@@ -80,6 +64,7 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	printf("%d\n", ft_printf("%c\n", '0'));
+	printf("%d\n", ft_printf(" NULL %s NULL ", NULL));
+	printf("%d\n", printf(" NULL %s NULL ", NULL));
 	return (0);
 } */

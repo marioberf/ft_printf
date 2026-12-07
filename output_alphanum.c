@@ -29,33 +29,33 @@ int	ft_putchar(char c)
 
 int	putstr(char *str)
 {
+	if (!str)
+		return (write(1, "(null)", 6));
 	return (write(1, str, ft_strlen(str)));
 }
 
-int	putnbr(int n, int no_sign)
+int	putnbr(long n, int no_sign)
 {
 	char	sol;
 	size_t	mod;
-	long	n_l;
 	int		size;
 
-	n_l = n;
 	sol = 1;
 	size = 0;
-	if (n_l < 0)
+	if (n < 0)
 	{
-		n_l *= -1;
+		n *= -1;
 		if (!no_sign)
 			size += write(1, "-", 1);
 	}
-	mod = n_l % 10;
-	if (n_l >= 10)
+	mod = n % 10;
+	if (n >= 10)
 	{
-		size += putnbr(n_l / 10, 0);
+		size += putnbr(n / 10, 0);
 		sol = (char)mod + 48;
 	}
 	else
-		sol = (char)n_l + 48;
+		sol = (char)n + 48;
 	size += write(1, &sol, 1);
 	return (size);
 }

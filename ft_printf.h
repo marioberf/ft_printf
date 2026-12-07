@@ -18,10 +18,11 @@
 # include <stdlib.h>
 # include <stdint.h>
 
-int			putnbr(int n, int no_sign);
+int			putnbr(long n, int no_sign);
 int			ft_putchar(char c);
 int			putstr(char *str);
 int			itohex(size_t n, int upper_c);
 int			put_ptr(void *p);
+int			ft_printf(const char *format, ...);
 
 #endif

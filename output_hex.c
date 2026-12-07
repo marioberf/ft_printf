@@ -52,7 +52,7 @@ int	put_ptr(void *p)
 	size = 0;
 	if (!p)
 	{
-		size += write(1, "(nil)", 6);
+		size += write(1, "(nil)", 5);
 		return (size);
 	}
 	size += write(1, "0x", 2);
